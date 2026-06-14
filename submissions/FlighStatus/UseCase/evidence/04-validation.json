@@ -1,0 +1,17 @@
+[
+  {
+    "case": "missing flightNumber",
+    "httpStatus": 400,
+    "body": "\r\n{\r\n  \"error\": \"flightNumber is required.\"\r\n}"
+  },
+  {
+    "case": "missing date",
+    "httpStatus": 400,
+    "body": "\r\n{\r\n  \"error\": \"date is required.\"\r\n}"
+  },
+  {
+    "case": "bad date format",
+    "httpStatus": 400,
+    "body": "\r\n{\r\n  \"error\": \"date must be in the format yyyy-MM-dd.\"\r\n}"
+  }
+]

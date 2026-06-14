@@ -1,0 +1,12 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  FlightStatus.Api -> C:\Users\v-vallabojus\Videos\Usecase-VS\submissions\FlighStatus\UseCase\FlightStatus.Api\bin\Debug\net8.0\FlightStatus.Api.dll
+  FlightStatus.Tests -> C:\Users\v-vallabojus\Videos\Usecase-VS\submissions\FlighStatus\UseCase\FlightStatus.Tests\bin\Debug\net8.0\FlightStatus.Tests.dll
+Test run for C:\Users\v-vallabojus\Videos\Usecase-VS\submissions\FlighStatus\UseCase\FlightStatus.Tests\bin\Debug\net8.0\FlightStatus.Tests.dll (.NETCoreApp,Version=v8.0)
+VSTest version 17.11.1 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+Results File: C:\Users\v-vallabojus\Videos\Usecase-VS\submissions\FlighStatus\UseCase\evidence\test-results.trx
+
+Passed!  - Failed:     0, Passed:    31, Skipped:     0, Total:    31, Duration: 2 s - FlightStatus.Tests.dll (net8.0)
