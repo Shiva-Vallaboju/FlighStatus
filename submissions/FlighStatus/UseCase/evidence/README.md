@@ -1,20 +1,25 @@
 # Evidence
 
-This folder contains captured proof that the Flight Status solution builds, passes its tests, and
-behaves per [spec.md](../spec.md) and the challenge brief.
+Captured proof (as **images**) that the Flight Status solution builds, passes its tests, and behaves
+per [spec.md](../spec.md) and the challenge brief. Captured on **2026-06-14** against the committed
+implementation.
 
-Captured on **2026-06-14** against the committed implementation.
+## Images
 
-## Files
+### 1. Test results — 31 passed, 0 failed
+![dotnet test results](images/01-dotnet-test.png)
 
-| File | What it proves | Dimension |
-|------|----------------|-----------|
-| [01-dotnet-test.txt](01-dotnet-test.txt) | Full `dotnet test` console output — **31 passed, 0 failed** | Test |
-| [test-results.trx](test-results.trx) | Machine-readable VSTest result file (open in VS / CI) | Test |
-| [02-test-list.txt](02-test-list.txt) | Enumerates all 31 test cases | Test |
-| [03-api-responses.json](03-api-responses.json) | Live API responses for SK100–SK999 (all unified statuses + provider selection) | Develop / Operate |
-| [04-validation.json](04-validation.json) | 400 responses for missing flightNumber, missing date, bad date format | Develop |
-| [05-api-server.log](05-api-server.log) | API server logs incl. graceful provider-failure handling (SK999) and Unknown path (SK700) | Operate |
+### 2. Test cases (31 total)
+![test case list](images/02-test-list.png)
+
+### 3. Live API responses — `GET /flights/status`
+![live API responses](images/03-api-responses.png)
+
+### 4. Input validation — 400 Bad Request
+![input validation](images/04-validation.png)
+
+### 5. Server log — graceful failure & provider selection (Operate)
+![server log](images/05-api-server-log.png)
 
 ## Test summary
 
@@ -49,6 +54,9 @@ Passed!  - Failed: 0, Passed: 31, Skipped: 0, Total: 31 - FlightStatus.Tests.dll
 # from submissions/FlighStatus/UseCase
 dotnet test FlightStatus.sln -c Debug --logger "trx;LogFileName=test-results.trx" --results-directory evidence
 
-# start the API in another terminal, then:
+# start the API in another terminal, then capture live responses + logs:
 pwsh -NoProfile -File evidence/capture-api.ps1
+
+# render the captured outputs to PNG images:
+powershell -NoProfile -ExecutionPolicy Bypass -File evidence/render-evidence-images.ps1
 ```
