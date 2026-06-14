@@ -1,0 +1,21 @@
+# ---- .NET ----
+bin/
+obj/
+*.user
+*.suo
+.vs/
+artifacts/
+[Dd]ebug/
+[Rr]elease/
+
+# ---- Node / Angular ----
+node_modules/
+dist/
+.angular/
+npm-debug.log*
+yarn-error.log
+
+# ---- OS / Editor ----
+.DS_Store
+Thumbs.db
+*.swp
