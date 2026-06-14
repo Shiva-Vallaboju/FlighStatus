@@ -1,0 +1,91 @@
+<main class="page">
+  <header class="header">
+    <h1>SkyRoute</h1>
+    <p class="subtitle">Flight Status Lookup</p>
+  </header>
+
+  <section class="search-card">
+    <form (ngSubmit)="search()" #form="ngForm" novalidate>
+      <div class="fields">
+        <label class="field">
+          <span>Flight number</span>
+          <input
+            type="text"
+            name="flightNumber"
+            placeholder="e.g. SK100"
+            [(ngModel)]="flightNumber"
+            autocomplete="off"
+            required
+          />
+        </label>
+
+        <label class="field">
+          <span>Date</span>
+          <input type="date" name="date" [(ngModel)]="date" required />
+        </label>
+
+        <button type="submit" class="search-btn" [disabled]="loading">
+          {{ loading ? 'Searching…' : 'Search' }}
+        </button>
+      </div>
+    </form>
+
+    <p class="hint">Try SK100 (OnTime), SK200 (Delayed), SK300 (Cancelled), SK400 (Diverted), SK700 (Unknown).</p>
+  </section>
+
+  <!-- Error state -->
+  <section *ngIf="error" class="error-card" role="alert">
+    {{ error }}
+  </section>
+
+  <!-- Result card with colour coding -->
+  <section *ngIf="result as r" class="result-card" [ngClass]="statusClass(r.status)">
+    <div class="result-head">
+      <div>
+        <div class="flight-no">{{ r.flightNumber }}</div>
+        <div class="flight-date">{{ r.date }}</div>
+      </div>
+      <span class="status-pill">{{ r.status }}</span>
+    </div>
+
+    <p class="message">{{ r.message }}</p>
+
+    <dl class="detail-grid">
+      <div *ngIf="r.scheduledDepartureUtc">
+        <dt>Scheduled departure</dt>
+        <dd>{{ r.scheduledDepartureUtc | date: 'short' : 'UTC' }} UTC</dd>
+      </div>
+      <div *ngIf="r.scheduledArrivalUtc">
+        <dt>Scheduled arrival</dt>
+        <dd>{{ r.scheduledArrivalUtc | date: 'short' : 'UTC' }} UTC</dd>
+      </div>
+
+      <!-- AeroTrack-only fields: rendered only when present -->
+      <div *ngIf="r.actualDepartureUtc">
+        <dt>Actual departure</dt>
+        <dd>{{ r.actualDepartureUtc | date: 'short' : 'UTC' }} UTC</dd>
+      </div>
+      <div *ngIf="r.actualArrivalUtc">
+        <dt>Actual arrival</dt>
+        <dd>{{ r.actualArrivalUtc | date: 'short' : 'UTC' }} UTC</dd>
+      </div>
+      <div *ngIf="r.terminal">
+        <dt>Terminal</dt>
+        <dd>{{ r.terminal }}</dd>
+      </div>
+      <div *ngIf="r.gate">
+        <dt>Gate</dt>
+        <dd>{{ r.gate }}</dd>
+      </div>
+      <div *ngIf="r.delayReason" class="detail-wide">
+        <dt>Delay reason</dt>
+        <dd>{{ r.delayReason }}</dd>
+      </div>
+    </dl>
+
+    <footer class="result-foot">
+      <span *ngIf="r.source">Source: {{ r.source }}</span>
+      <span *ngIf="r.lastUpdatedUtc">Updated: {{ r.lastUpdatedUtc | date: 'short' : 'UTC' }} UTC</span>
+    </footer>
+  </section>
+</main>
